@@ -4,7 +4,10 @@ import random
 
 API_JOKE="https://official-joke-api.appspot.com/jokes/random"
 
-API_KEY_WEATHER="16c97252f712255f5a259158bb44c3bc"
+with open("API_KEY_WEATHER.txt","r") as file:
+    API_KEY_WEATHER=file.read().strip()
+
+    
 API_FOR_WEATHER="https://api.openweathermap.org/data/2.5/weather"
 
 def load_user_name():
@@ -207,3 +210,4 @@ while True:
             thinking()
             print("Bot: Sorry but can you rephrase that.")
             file.write(f"\n{name.title()}: {user_input}\nBot: Sorry but can you rephrase that.\n")
+
